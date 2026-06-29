@@ -1,0 +1,21 @@
+Проект vectovm
+
+SaaS продукт. Нацелен на быстрое разворавние софта на вирутальных машинах посредством этого сайта.
+
+Схема
+React → nginx → vectovm-api ──► PostgreSQL (connection storage)
+                    │
+                    ├── go-oauthv2 (регистрация, OAuth, JWKS)
+                    ├── Vault API (master key для envelope encryption)
+                    └── vectovm-mapi (datanode provisioning)
+
+OAuth2.0 сервер поднят из модели github.com/overiss/go-oauthv2
+vectovm-mapi поднят по github.com/overiss/vectovm-mapi
+Документация по ним есть в репозиториях.
+
+Флоу:
+Пользователь создает аккаунт. Данные сохраняются на go-oauthv2 сервер (секреты).
+После регистрации на сервере,
+Сохраняем созданный oauth user_id в postgres доменной области vectovm-api.
+
+После создания аккаунта пользователь может создавать datanode для vectovm-mapi. На фронтенде пользователь вводит логин/пароль от ssh своей вм, далее по флоу описанному в документации vectovm-mapi создается datanode.
